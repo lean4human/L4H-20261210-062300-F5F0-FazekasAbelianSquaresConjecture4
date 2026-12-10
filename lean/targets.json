@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062300-F5F0-FazekasAbelianSquaresConjecture4",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\theta(w)$ denote the number of distinct abelian-square factors of a finite word $w$ over $\\{a,b\\}$. The conjecture asserts that for every such word, with $n=|w|$, one has $\\theta(w)\\ge \\lfloor n/4\\rfloor$, and if $\\theta(w)=\\lfloor n/4\\rfloor$, then every abelian-square factor of $w$ is trivial.",
+          "title": "The lower bound and equality case for abelian squares (Fazekas et al., Conjecture 4)",
+          "value": "Conjecture 4 adds a condition on all words that attain the lower bound in Fici and Saarela’s Conjecture 1. That condition would rule out mixed-letter abelian squares at equality."
+        },
+        "zh": {
+          "statement": "设 $w$ 为字母表 $\\{a,b\\}$ 上的有限词，记 $\\theta(w)$ 为其中不同的阿贝尔平方因子的个数。猜想断言，对每个这样的词，令 $n=|w|$，都有 $\\theta(w)\\ge \\lfloor n/4\\rfloor$，且当 $\\theta(w)=\\lfloor n/4\\rfloor$ 时，$w$ 的每个阿贝尔平方因子都是平凡的。",
+          "title": "阿贝尔平方计数的下界与取等情形（Fazekas 等人，猜想 4）",
+          "value": "猜想 4 在 Fici 与 Saarela 的猜想 1 的计数下界上加入取等条件。该条件要求达到下界的词中，任何阿贝尔平方都只含一种字母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Szilárd Zsolt Fazekas",
+          "Adam Mammoliti",
+          "Robert Mercaş",
+          "Jamie Simpson"
+        ],
+        "locator": "§1, Conjecture 4, p. 1 (definitions of binary words, abelian squares, and trivial squares also in §1). Counterexample data in Table 1, p. 2, row n = 4.",
+        "path": "README.md",
+        "prior_credit": "Fazekas, Mammoliti, Mercaş, and Simpson state the conjecture on p. 1. Their Table 1 gives abab with exactly one distinct abelian square. The entire word abab is an abelian square with halves ab and ab, so that single square is nontrivial and the count equals the conjectured lower bound at length four. The fixed TrureTuring declaration formalizes this refutation of the conjunction via its equality clause.",
+        "revision": "68ff2c8207b36a3b1a67580f3423bce5be2342aa",
+        "sha256": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7"
+      },
+      "state": "preparing",
+      "target_digest": "89c09ccb3bf62f0a165046b89108e73c18f77fedab0a339f50ade4b9317427b9"
+    }
+  }
 }
