@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list has length zero and is included. Unary words of every finite length are also represented.",
+      "clause": "finite-binary-words",
+      "conclusion": "Both the numerical bound and the equality implication are required for each word bound by this universal quantifier.",
+      "definitions": "The alphabet bijection sends a to false and b to true. List.length is the length n determined by the chosen word.",
+      "dependencies": "The encoding uses Lean List and Bool with their standard length operation. The target uses a single Mathlib import for finite-set cardinality.",
+      "hypotheses": "The domain requires only a finite word over the given alphabet and permits either letter to occur zero times.",
+      "nonvacuity": "The lists for a, ab, and abab all belong to the domain and demonstrate that the quantifier covers words with varied letter counts.",
+      "quantifiers": "The outer universal quantifier ranges over every finite list of Boolean letters, covering every finite word over the two-letter alphabet.",
+      "scope_and_credit": "Section 1 on p. 1 of Fazekas, Mammoliti, Mercaş and Simpson fixes the alphabet and defines word length before stating Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero fails positivity, and positive odd lengths fail u.length = 2 * p. The length-two word aa has two one-letter halves.",
+      "clause": "abelian-square-definition",
+      "conclusion": "A candidate is an abelian square exactly when the split meets the length conditions and both letter-count equalities hold.",
+      "definitions": "The split uses take p and drop p with p equal to the natural-number half-length. Boolean counts give the two coordinates of the Parikh vector.",
+      "dependencies": "List length, take, drop and count implement the split and count. The private decidability instance checks the same natural-number conditions.",
+      "hypotheses": "The conditions 0 < p and u.length = 2 * p require two nonempty contiguous halves of equal length.",
+      "nonvacuity": "The word abba has halves ab and ba with the same two letter counts, so the predicate accepts equal Parikh vectors even when the half-words differ.",
+      "quantifiers": "The square predicate tests each candidate word at the unique midpoint determined by its length. It compares the two counts for each of the two alphabet symbols.",
+      "scope_and_credit": "The split and Parikh comparison come from p. 1, §1. The definition applies to factors of binary words in both clauses of Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty candidate may be enumerated by List.inits. The positive-half-length requirement removes it before cardinality is taken.",
+      "clause": "distinct-contiguous-factor-count",
+      "conclusion": "The cardinality is the number of different abelian-square words occurring as contiguous factors, counted by their contents.",
+      "definitions": "The prefix of a suffix gives a contiguous factor. toFinset identifies identical lists, and filter retains just the abelian-square factors.",
+      "dependencies": "List.tails, List.inits, List.flatMap, conversion to Finset and the decidable square predicate implement the enumerated set.",
+      "hypotheses": "The length and Parikh conditions in the square predicate are the membership test after the factors of the input word have been collected.",
+      "nonvacuity": "In aaa the two occurrences of aa contribute one factor to the set. This tests the distinction between factor words and positions.",
+      "quantifiers": "For each input word, the construction ranges over its suffixes and the prefixes of each suffix, covering all consecutive factor positions and lengths.",
+      "scope_and_credit": "Section 1 defines consecutive factors and theta, and Table 1 on p. 2 explicitly describes the counts as distinct abelian squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word would arise at m equal to zero and is excluded. The exponent m equal to one permits the shortest trivial squares, aa and bb.",
+      "clause": "trivial-square-definition",
+      "conclusion": "A factor is trivial precisely when it is a positive even power of one alphabet letter.",
+      "definitions": "List.replicate (2 * m) false and List.replicate (2 * m) true represent the words a and b repeated exactly 2m times.",
+      "dependencies": "This predicate uses natural-number multiplication, equality of Boolean lists, and the standard List.replicate operation.",
+      "hypotheses": "The exponent parameter m is positive, so either repeated-letter word has positive even length. The predicate is used only for square factors in the conclusion.",
+      "nonvacuity": "The factor aa meets the definition, and the square abab contains both letters and fails this predicate.",
+      "quantifiers": "The Lean predicate has an existential exponent parameter m over the natural numbers. Its two disjuncts correspond to the two letters.",
+      "scope_and_credit": "Page 1, §1 explicitly credits Fici and Saarela for the convention that trivial abelian squares are positive even powers of one letter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero through three the floor is zero. At n equal to four the floor becomes one.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The first conjunct places the floor below or equal to the count, exactly the direction of theta(w) greater than or equal to the floor.",
+      "definitions": "For n equal to w.length, natural-number division by four is the floor of n over four. The finite-set cardinality computes theta(w).",
+      "dependencies": "The clause uses the filtered Finset cardinality, List.length, and ordinary division and order on natural numbers.",
+      "hypotheses": "The bound has no premise beyond the finite binary word domain. It therefore applies for all lengths and all letter counts.",
+      "nonvacuity": "At length four the inequality demands a distinct square. Table 1 records abab with count one at that first positive threshold.",
+      "quantifiers": "Under the outer universal quantifier, the lower bound applies to every finite Boolean list with its own length and factor set.",
+      "scope_and_credit": "The first clause of Conjecture 4 on p. 1 reproduces Conjecture 1, attributed there to Fici and Saarela [2]. The fixed refutation concerns the conjunction with the equality clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty square set and floor zero, equality holds and the universal conclusion over the set is vacuous. For a nonempty equality case each square must pass the predicate.",
+      "clause": "equality-forces-triviality",
+      "conclusion": "The second conjunct asserts that equality implies triviality of every such factor. It formalizes the direction stated by the authors.",
+      "definitions": "The antecedent equates the distinct-factor cardinality with natural-number division of the length by four. Triviality uses the two positive even-power alternatives.",
+      "dependencies": "The implication depends on the distinct-square set and the triviality predicate in the frozen target. The proof of its failure is external to that target.",
+      "hypotheses": "The premise is exact equality of the count and the floor. Membership in the computed set limits the inner quantifier to abelian-square factors.",
+      "nonvacuity": "The equality premise can hold with square factors present. Table 1 gives abab with a count of one at length four, and its whole word is a mixed-letter square.",
+      "quantifiers": "For every binary word, once equality holds, the conclusion quantifies over every member of its abelian-square factor set.",
+      "scope_and_credit": "Fazekas, Mammoliti, Mercaş and Simpson introduce this implication in §1, Conjecture 4. Their p. 2 table supplies the counterexample count, and the fixed TrureTuring result formalizes the negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66c6c09c27b67ebfb1bf72353081fc5fd0a77b89aba3e659bd425fa6bb3c2a13",
+  "repository": "lean4human/L4H-20261210-062300-F5F0-FazekasAbelianSquaresConjecture4",
+  "reviewer_operation": "site-review-NT3DZ-hFqkxH6Zo4NBM-jPhGeZH79DlzDObltWqG-X8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README restates both clauses of arXiv:2604.23188v1, §1, Conjecture 4 and spells out the distinct-factor count. The first four audit entries account for the common word domain and definitions. The final two entries account for the unconditional bound and the implication quantified over all square factors when equality holds. Page 2, Table 1 supplies the count at abab that yields a refutation of this full proposition through its equality clause.",
+  "source_digest": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7",
+  "target_id": "proposition"
+}
