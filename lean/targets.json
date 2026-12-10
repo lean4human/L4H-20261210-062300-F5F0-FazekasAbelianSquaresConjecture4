@@ -24,6 +24,30 @@
           "value": "猜想 4 在 Fici 与 Saarela 的猜想 1 的计数下界上加入取等条件。该条件要求达到下界的词中，任何阿贝尔平方都只含一种字母。"
         }
       },
+      "review": {
+        "boundary_cases": "At length zero both the count and floor are zero and there are no square factors. At lengths below four the floor is zero. Empty and odd-length factors fail the square predicate.",
+        "correspondence": {
+          "conclusion": "Every word satisfies the numerical lower bound and the implication from an equal count to triviality of every abelian-square factor.",
+          "correspondence": "The universal word quantifier covers the paired obligations. Finset.card gives theta(w), natural-number division gives the floor, and the membership quantifier gives all abelian-square factors.",
+          "definitions": "A binary word is a Boolean list. The code enumerates consecutive factors, deduplicates equal words and filters for positive equal-length halves with matching counts of both letters.",
+          "hypotheses": "Each finite binary word is in scope. Its length is determined by the word. In the second conjunct only, equality of its distinct-square count with the floor is the premise.",
+          "reviewer": "site-review-NT3DZ-hFqkxH6Zo4NBM-jPhGeZH79DlzDObltWqG-X8",
+          "scope": "The target is the full positive proposition stated as Conjecture 4. The lower bound alone is Fici and Saarela’s Conjecture 1. The p. 2 table provides the count that yields the disproof of Conjecture 4.",
+          "source_statement": "ArXiv:2604.23188v1, §1, p. 1, Conjecture 4 gives the count lower bound and its equality consequence. The preceding paragraphs define binary factors, Parikh vectors and trivial squares."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib.Data.Finset.Card and uses standard list, natural-number, and finite-set operations. The fixed upstream result is used by the separate solution module.",
+        "domains": "The alphabet is exactly a and b. All finite lengths and letter counts occur in the word domain, with the exponent parameter a positive natural number in the trivial-square definition.",
+        "evidence": {
+          "audit_sha256": "4a7cd2d603a555c6834ed59e810c3bc02396911777b5b4d10544f357871d9a62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66c6c09c27b67ebfb1bf72353081fc5fd0a77b89aba3e659bd425fa6bb3c2a13"
+        },
+        "nonvacuity": "The equality premise can hold at a positive count, as attested by the length-four abab entry of Table 1. Its mixed-letter square makes the scope of the implication observable.",
+        "preparer": "site-publication-68ff2c8207b36a3b1a67580f3423bce5be2342aa",
+        "reviewer": "site-review-NT3DZ-hFqkxH6Zo4NBM-jPhGeZH79DlzDObltWqG-X8",
+        "source_sha256": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7",
+        "target_digest": "89c09ccb3bf62f0a165046b89108e73c18f77fedab0a339f50ade4b9317427b9"
+      },
       "source": {
         "authors": [
           "Szilárd Zsolt Fazekas",
@@ -37,7 +61,7 @@
         "revision": "68ff2c8207b36a3b1a67580f3423bce5be2342aa",
         "sha256": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89c09ccb3bf62f0a165046b89108e73c18f77fedab0a339f50ade4b9317427b9"
     }
   }
