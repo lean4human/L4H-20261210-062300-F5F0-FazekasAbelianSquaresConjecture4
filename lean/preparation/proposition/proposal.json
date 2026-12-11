@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a finite word $w$ over $\\{a,b\\}$. The conjecture asserts that for every such word, with $n=|w|$,",
+      "id": "finite-binary-words",
+      "lean_fragment": "∀ w : List Bool,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An abelian square is a word $uv$ whose halves $u$ and $v$ have the same positive length and the same numbers of letters $a$ and $b$.",
+      "id": "abelian-square-definition",
+      "lean_fragment": "def FazekasConj4.IsAbelianSquare (u : List Bool) : Prop :=\n  let p := u.length / 2\n  0 < p ∧ u.length = 2 * p ∧\n    (u.take p).count false = (u.drop p).count false ∧\n      (u.take p).count true = (u.drop p).count true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factor is a contiguous subword. An abelian square is a word $uv$ whose halves $u$ and $v$ have the same positive length and the same numbers of letters $a$ and $b$. It is trivial if it is $a^{2m}$ or $b^{2m}$ for a positive integer $m$. Each distinct factor is counted once, even if it occurs at several positions.",
+      "id": "distinct-contiguous-factor-count",
+      "lean_fragment": "def FazekasConj4.abelianSquares (w : List Bool) : Finset (List Bool) :=\n  (w.tails.flatMap List.inits).toFinset.filter FazekasConj4.IsAbelianSquare",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is trivial if it is $a^{2m}$ or $b^{2m}$ for a positive integer $m$.",
+      "id": "trivial-square-definition",
+      "lean_fragment": "def FazekasConj4.IsTrivial (u : List Bool) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ (u = List.replicate (2 * m) false ∨ u = List.replicate (2 * m) true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such word, with $n=|w|$, one has $\\theta(w)\\ge \\lfloor n/4\\rfloor$",
+      "id": "universal-lower-bound",
+      "lean_fragment": "w.length / 4 ≤ (FazekasConj4.abelianSquares w).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $\\theta(w)=\\lfloor n/4\\rfloor$, then every abelian-square factor of $w$ is trivial.",
+      "id": "equality-forces-triviality",
+      "lean_fragment": "((FazekasConj4.abelianSquares w).card = w.length / 4 → ∀ u ∈ FazekasConj4.abelianSquares w, FazekasConj4.IsTrivial u)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-68ff2c8207b36a3b1a67580f3423bce5be2342aa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses both clauses for every finite binary word. Table 1 gives abab as an equality case with a mixed-letter square, and the fixed TrureTuring declaration formalizes the resulting disproof.",
+      "credit": "Fici and Saarela are credited with the lower bound. Fazekas, Mammoliti, Mercaş and Simpson state Conjecture 4 and supply the Table 1 counts. TrureTuring supplies the fixed formal refutation.",
+      "motivation": "The conjecture asks for a universal lower bound on distinct abelian-square factors of binary words and a structural condition on the factors when the bound is attained.",
+      "statement": "Let $\\theta(w)$ denote the number of distinct abelian-square factors of a finite word $w$ over $\\{a,b\\}$. The conjecture asserts that for every such word, with $n=|w|$, one has $\\theta(w)\\ge \\lfloor n/4\\rfloor$, and if $\\theta(w)=\\lfloor n/4\\rfloor$, then every abelian-square factor of $w$ is trivial.",
+      "title": "The lower bound and equality case for abelian squares (Fazekas et al., Conjecture 4)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留每个有限二元词的两项义务。表 1 的 abab 达到下界，且它本身是含两种字母的阿贝尔平方。固定的 TrureTuring 声明给出完整合取的形式化否证。",
+      "credit": "计数下界归于 Fici 与 Saarela。Fazekas、Mammoliti、Mercaş 与 Simpson 提出猜想 4 并给出表 1 的计数。TrureTuring 提供固定版本的形式化否证。",
+      "motivation": "猜想给出任意有限二元词中不同阿贝尔平方因子数的统一下界，并对达到下界时的平方因子提出结构要求。",
+      "statement": "设 $w$ 为字母表 $\\{a,b\\}$ 上的有限词，记 $\\theta(w)$ 为其中不同的阿贝尔平方因子的个数。猜想断言，对每个这样的词，令 $n=|w|$，都有 $\\theta(w)\\ge \\lfloor n/4\\rfloor$，且当 $\\theta(w)=\\lfloor n/4\\rfloor$ 时，$w$ 的每个阿贝尔平方因子都是平凡的。",
+      "title": "阿贝尔平方计数的下界与取等情形（Fazekas 等人，猜想 4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062300-F5F0-FazekasAbelianSquaresConjecture4",
+  "review_scope": {
+    "boundary_cases": "At length zero both the count and floor are zero and there are no square factors. At lengths below four the floor is zero. Empty and odd-length factors fail the square predicate.",
+    "correspondence": {
+      "conclusion": "Every word satisfies the numerical lower bound and the implication from an equal count to triviality of every abelian-square factor.",
+      "correspondence": "The universal word quantifier covers the paired obligations. Finset.card gives theta(w), natural-number division gives the floor, and the membership quantifier gives all abelian-square factors.",
+      "definitions": "A binary word is a Boolean list. The code enumerates consecutive factors, deduplicates equal words and filters for positive equal-length halves with matching counts of both letters.",
+      "hypotheses": "Each finite binary word is in scope. Its length is determined by the word. In the second conjunct only, equality of its distinct-square count with the floor is the premise.",
+      "reviewer": "site-review-NT3DZ-hFqkxH6Zo4NBM-jPhGeZH79DlzDObltWqG-X8",
+      "scope": "The target is the full positive proposition stated as Conjecture 4. The lower bound alone is Fici and Saarela’s Conjecture 1. The p. 2 table provides the count that yields the disproof of Conjecture 4.",
+      "source_statement": "ArXiv:2604.23188v1, §1, p. 1, Conjecture 4 gives the count lower bound and its equality consequence. The preceding paragraphs define binary factors, Parikh vectors and trivial squares."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib.Data.Finset.Card and uses standard list, natural-number, and finite-set operations. The fixed upstream result is used by the separate solution module.",
+    "domains": "The alphabet is exactly a and b. All finite lengths and letter counts occur in the word domain, with the exponent parameter a positive natural number in the trivial-square definition.",
+    "nonvacuity": "The equality premise can hold at a positive count, as attested by the length-four abab entry of Table 1. Its mixed-letter square makes the scope of the implication observable.",
+    "preparer": "site-publication-68ff2c8207b36a3b1a67580f3423bce5be2342aa",
+    "reviewer": "site-review-NT3DZ-hFqkxH6Zo4NBM-jPhGeZH79DlzDObltWqG-X8",
+    "source_sha256": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7",
+    "target_digest": "89c09ccb3bf62f0a165046b89108e73c18f77fedab0a339f50ade4b9317427b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Szilárd Zsolt Fazekas",
+      "Adam Mammoliti",
+      "Robert Mercaş",
+      "Jamie Simpson"
+    ],
+    "locator": "§1, Conjecture 4, p. 1 (definitions of binary words, abelian squares, and trivial squares also in §1). Counterexample data in Table 1, p. 2, row n = 4.",
+    "path": "README.md",
+    "prior_credit": "Fazekas, Mammoliti, Mercaş, and Simpson state the conjecture on p. 1. Their Table 1 gives abab with exactly one distinct abelian square. The entire word abab is an abelian square with halves ab and ab, so that single square is nontrivial and the count equals the conjectured lower bound at length four. The fixed TrureTuring declaration formalizes this refutation of the conjunction via its equality clause.",
+    "revision": "68ff2c8207b36a3b1a67580f3423bce5be2342aa",
+    "sha256": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7"
+  },
+  "source_digest": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7",
+  "sources": {
+    "README.md": {
+      "sha256": "14b0bb0b6abf6ad5b2dc694f81a2c0f392a0c793dab80cf4d429221e048e77c7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\n\n/-- Letters `a ↦ false`, `b ↦ true`; a binary word is a `List Bool`.\n`u` is an abelian square: an even-length word whose two halves have equal Parikh vectors. -/\ndef FazekasConj4.IsAbelianSquare (u : List Bool) : Prop :=\n  let p := u.length / 2\n  0 < p ∧ u.length = 2 * p ∧\n    (u.take p).count false = (u.drop p).count false ∧\n      (u.take p).count true = (u.drop p).count true\n\nprivate instance fazekasConj4IsAbelianSquareDecidable : DecidablePred FazekasConj4.IsAbelianSquare :=\n  fun u => inferInstanceAs (Decidable (\n    let p := u.length / 2\n    0 < p ∧ u.length = 2 * p ∧\n      (u.take p).count false = (u.drop p).count false ∧\n        (u.take p).count true = (u.drop p).count true))\n\n/-- The abelian squares of `w`: its distinct contiguous factors (prefixes of suffixes)\nthat are abelian squares. -/\ndef FazekasConj4.abelianSquares (w : List Bool) : Finset (List Bool) :=\n  (w.tails.flatMap List.inits).toFinset.filter FazekasConj4.IsAbelianSquare\n\n/-- Trivial: a positive even power of a single letter. -/\ndef FazekasConj4.IsTrivial (u : List Bool) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ (u = List.replicate (2 * m) false ∨ u = List.replicate (2 * m) true)\n\n/-- Conjecture 4 of arXiv:2604.23188v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ w : List Bool, w.length / 4 ≤ (FazekasConj4.abelianSquares w).card ∧\n    ((FazekasConj4.abelianSquares w).card = w.length / 4 → ∀ u ∈ FazekasConj4.abelianSquares w, FazekasConj4.IsTrivial u)\n",
+    "state": "preparing",
+    "target_digest": "89c09ccb3bf62f0a165046b89108e73c18f77fedab0a339f50ade4b9317427b9"
+  },
+  "target_id": "proposition"
+}
